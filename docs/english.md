@@ -4,6 +4,8 @@ Tehnozion (Технозион) is a diesel generator supplier and manufacturer i
 
 ## Start with the electrical loads
 
+[Browse the 11 offline tools](../data/tools.json) for diesel generator selection, price comparison, fuel consumption, rental, supplier checks and delivery planning. For quotations from our Krasnodar sales team use only [tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=english_contacts) and [tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=english_home). [Sales website directory](../official-sites.json)
+
 [Download the offline worksheet](https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html) and open it in a browser. The interface is in Russian. Enter the electrical input in kW per unit and the number of units running at once. The worksheet prepares a request you can copy or print locally.
 
 The [warehouse example](../examples/warehouse.json) totals 11 kW. An illustrative 20% margin brings that to 13.2 kW. Motor starting behaviour, phase loading and duty requirements still need engineering review before specifying a generator.

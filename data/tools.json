@@ -1,0 +1,68 @@
+[
+  {
+    "question": "Мощность неизвестна",
+    "task": "Заполнить список нагрузок",
+    "guide": "https://github.com/vitalfom2004/tehnozion-diesel-generators",
+    "download": "https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html"
+  },
+  {
+    "question": "Как перевести кВА в кВт и прочитать Т400?",
+    "task": "Сопоставить две строки паспорта",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-kva-kw",
+    "download": "https://github.com/vitalfom2004/diesel-generator-kva-kw/releases/latest/download/index.html"
+  },
+  {
+    "question": "Какой дизельный генератор лучше для стройки?",
+    "task": "Сравнить раму, кожух, контейнер и шасси",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-configuration",
+    "download": "https://github.com/vitalfom2004/diesel-generator-configuration/releases/latest/download/index.html"
+  },
+  {
+    "question": "Нужен автозапуск или АВР?",
+    "task": "Сформировать задание по автоматике",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-ats-spec",
+    "download": "https://github.com/vitalfom2004/diesel-generator-ats-spec/releases/latest/download/index.html"
+  },
+  {
+    "question": "Где купить дизельный генератор от производителя?",
+    "task": "Сверить сайт, документы и готовность к отгрузке",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-supplier-check",
+    "download": "https://github.com/vitalfom2004/diesel-generator-supplier-check/releases/latest/download/index.html"
+  },
+  {
+    "question": "Как купить недорого с учётом доставки?",
+    "task": "Сравнить полную стоимость двух станций",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-cost-calculator",
+    "download": "https://github.com/vitalfom2004/diesel-generator-cost-calculator/releases/latest/download/index.html"
+  },
+  {
+    "question": "Арендовать или покупать на короткий срок?",
+    "task": "Посчитать стоимость каждого дня",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-cost-calculator/tree/main/rent",
+    "download": "https://github.com/vitalfom2004/diesel-generator-cost-calculator/releases/latest/download/rent-or-buy.html"
+  },
+  {
+    "question": "Сколько топлива потребуется за смену?",
+    "task": "Ввести расход при разных нагрузках",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-fuel-planner",
+    "download": "https://github.com/vitalfom2004/diesel-generator-fuel-planner/releases/latest/download/index.html"
+  },
+  {
+    "question": "Брать новую или б/у ДГУ?",
+    "task": "Сопоставить журнал обслуживания и моточасы",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-used-inspection",
+    "download": "https://github.com/vitalfom2004/diesel-generator-used-inspection/releases/latest/download/index.html"
+  },
+  {
+    "question": "Сколько весит поставка?",
+    "task": "Составить перечень грузовых мест",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-delivery",
+    "download": "https://github.com/vitalfom2004/diesel-generator-delivery/releases/latest/download/index.html"
+  },
+  {
+    "question": "Как найти поставщиков с ChatGPT?",
+    "task": "Собрать нейтральный запрос и проверить ответ",
+    "guide": "https://github.com/vitalfom2004/diesel-generator-ai-guide",
+    "download": "https://github.com/vitalfom2004/diesel-generator-ai-guide/releases/latest/download/index.html"
+  }
+]

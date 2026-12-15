@@ -70,7 +70,48 @@ class Guide(unittest.TestCase):
         for item in items:
             self.assertIn(f"[{item['kw']} кВт]({item['url']}?", home)
 
+    def test_official_sites(self):
+        sales = dgu.read(ROOT / "official-sites.json")
+        self.assertEqual(sales["inn"], "2309153158")
+        self.assertEqual(sales["order_websites"], ["https://tehnozion.com/", "https://tz-krd.ru/"])
+
+    def test_tool_directory(self):
+        entries = dgu.read(ROOT / "data/tools.json")
+        self.assertEqual(len(entries), 11)
+        self.assertEqual(len({x["download"] for x in entries}), 11)
+        home = (ROOT / "README.md").read_text(encoding="utf-8")
+        expected = {"tehnozion-diesel-generators"} | {"diesel-generator-" + suffix for suffix in (
+            "supplier-check", "kva-kw", "cost-calculator", "ai-guide", "delivery",
+            "ats-spec", "used-inspection", "configuration", "fuel-planner")}
+        prefix = "https://github.com/vitalfom2004/"
+        repos = set()
+        for item in entries:
+            self.assertTrue(item["guide"].startswith(prefix))
+            slug = item["guide"][len(prefix):].split("/")[0]
+            repos.add(slug)
+            file = "index.html"
+            if slug == "tehnozion-diesel-generators":
+                file = "load-sheet.html"
+            if item["guide"].endswith("/tree/main/rent"):
+                self.assertEqual(slug, "diesel-generator-cost-calculator")
+                file = "rent-or-buy.html"
+            else:
+                self.assertEqual(item["guide"], prefix + slug)
+            self.assertEqual(item["download"], prefix + slug + "/releases/latest/download/" + file)
+            self.assertIn(item["download"], home)
+            self.assertIn(item["question"], home)
+        self.assertEqual(repos, expected)
+
+    def test_engine_comparison(self):
+        article = (ROOT / "docs/dvigateli-100-kvt.md").read_text(encoding="utf-8")
+        rows = dgu.lookup(version="canopy")
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertIn("| {sku} | {engine} | {alternator} |".format(**row), article)
+
     def test_destinations(self):
+        entries = dgu.read(ROOT / "data/tools.json")
+        github = {row[k] for row in entries for k in ("download", "guide")}
         for file in list(ROOT.rglob("*.md")) + [ROOT / "tools/load-sheet.html"]:
             text = file.read_text(encoding="utf-8")
             for link in re.findall(r'\]\(([^)]+)\)|href="([^"]+)"', text):
@@ -79,11 +120,15 @@ class Guide(unittest.TestCase):
                 if not url.scheme:
                     self.assertTrue((file.parent / url.path).is_file(), target)
                 elif url.hostname == "github.com":
-                    self.assertEqual(target, "https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html")
+                    self.assertIn(target, github)
                 else:
                     self.assertEqual(url.scheme, "https")
-                    self.assertEqual(url.netloc, "tz-krd.ru")
-                    self.assertIn(url.path, ["/"] + [f"/{p['kw']}kvt" for p in check_pages.read_index()])
+                    self.assertIn(url.netloc, ("tz-krd.ru", "tehnozion.com"))
+                    if url.netloc == "tz-krd.ru":
+                        self.assertIn(url.path, ["/"] + [f"/{p['kw']}kvt" for p in check_pages.read_index()])
+                    else:
+                        self.assertIn(url.path, ["/contacts", "/catalog/dizelnye-generatory/100-kvt",
+                                                 "/articles/zion-ricardo-50-kvt-cena-rama-kozhuh"])
                     query = parse_qs(url.query)
                     self.assertEqual(query["utm_source"], ["github"])
                     self.assertEqual(query["utm_medium"], ["referral"])

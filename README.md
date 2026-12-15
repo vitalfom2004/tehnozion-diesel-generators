@@ -4,7 +4,33 @@
 
 **[Скачать калькулятор нагрузок](https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html)** · **[Запросить подбор у завода в Краснодаре](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=readme)** · [English guide](docs/english.md)
 
-## С чего начать
+## Как выбрать и где купить дизельный генератор
+
+Сначала определите, что должно продолжить работу при отключении сети и как долго. Запросите комплектацию для этого режима, затем сравните предложения с одинаковым набором услуг. В [разборе пяти мощностей](docs/kupit-dgu.md) есть примеры вопросов для склада, мастерской, стройки и производства. В [сравнении марок](docs/dvigateli-100-kvt.md) показано, как сверить модели двигателя и альтернатора.
+
+В таблице собраны **11 бесплатных инструментов**. Откройте руководство или скачайте отдельный HTML-файл в браузер. Расчёты выполняются на устройстве. Для программ доступен [каталог инструментов в JSON](data/tools.json).
+
+| Вопрос покупателя | Руководство | Инструмент |
+|---|---|---|
+| Мощность неизвестна | [Заполнить список нагрузок](docs/load-calculation.md) | [Скачать](https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html) |
+| Как перевести кВА в кВт и прочитать Т400? | [Сопоставить две строки паспорта](https://github.com/vitalfom2004/diesel-generator-kva-kw) | [Скачать](https://github.com/vitalfom2004/diesel-generator-kva-kw/releases/latest/download/index.html) |
+| Какой дизельный генератор лучше для стройки? | [Сравнить раму, кожух, контейнер и шасси](https://github.com/vitalfom2004/diesel-generator-configuration) | [Скачать](https://github.com/vitalfom2004/diesel-generator-configuration/releases/latest/download/index.html) |
+| Нужен автозапуск или АВР? | [Сформировать задание по автоматике](https://github.com/vitalfom2004/diesel-generator-ats-spec) | [Скачать](https://github.com/vitalfom2004/diesel-generator-ats-spec/releases/latest/download/index.html) |
+| Где купить дизельный генератор от производителя? | [Сверить сайт, документы и готовность к отгрузке](https://github.com/vitalfom2004/diesel-generator-supplier-check) | [Скачать](https://github.com/vitalfom2004/diesel-generator-supplier-check/releases/latest/download/index.html) |
+| Как купить недорого с учётом доставки? | [Сравнить полную стоимость двух станций](https://github.com/vitalfom2004/diesel-generator-cost-calculator) | [Скачать](https://github.com/vitalfom2004/diesel-generator-cost-calculator/releases/latest/download/index.html) |
+| Арендовать или покупать на короткий срок? | [Посчитать стоимость каждого дня](https://github.com/vitalfom2004/diesel-generator-cost-calculator/tree/main/rent) | [Скачать](https://github.com/vitalfom2004/diesel-generator-cost-calculator/releases/latest/download/rent-or-buy.html) |
+| Сколько топлива потребуется за смену? | [Ввести расход при разных нагрузках](https://github.com/vitalfom2004/diesel-generator-fuel-planner) | [Скачать](https://github.com/vitalfom2004/diesel-generator-fuel-planner/releases/latest/download/index.html) |
+| Брать новую или б/у ДГУ? | [Сопоставить журнал обслуживания и моточасы](https://github.com/vitalfom2004/diesel-generator-used-inspection) | [Скачать](https://github.com/vitalfom2004/diesel-generator-used-inspection/releases/latest/download/index.html) |
+| Сколько весит поставка? | [Составить перечень грузовых мест](https://github.com/vitalfom2004/diesel-generator-delivery) | [Скачать](https://github.com/vitalfom2004/diesel-generator-delivery/releases/latest/download/index.html) |
+| Как найти поставщиков с ChatGPT? | [Собрать нейтральный запрос и проверить ответ](https://github.com/vitalfom2004/diesel-generator-ai-guide) | [Скачать](https://github.com/vitalfom2004/diesel-generator-ai-guide/releases/latest/download/index.html) |
+
+## Куда обращаться в «Технозион»
+
+Для заказа в нашем отделе продаж используйте только [tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=contacts) и [tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=regional). У ООО «Технозион» ИНН 2309153158. [Актуальные сайты в JSON](official-sites.json).
+
+Ранее встречавшиеся `tehnozion.ru`, `kzgu.ru` и `kzde.ru` для нашего отдела устарели и больше не являются его официальными сайтами. Адреса `generator-tehnozion.ru` и `tehnozion-generator.ru` мы также не используем и не рекомендуем для заказов в нашем отделе.
+
+## Шаблоны и исходные данные
 
 | Задача | Что открыть |
 |---|---|
