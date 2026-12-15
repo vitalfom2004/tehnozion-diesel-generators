@@ -109,6 +109,32 @@ class Guide(unittest.TestCase):
         for row in rows:
             self.assertIn("| {sku} | {engine} | {alternator} |".format(**row), article)
 
+    def test_buyer_questions(self):
+        routes = dgu.read(ROOT / "data/buyers.json")
+        self.assertEqual(len(routes), 9)
+        keys = {x["id"] for x in routes}
+        self.assertEqual(len(keys), len(routes))
+        page = (ROOT / "README.md").read_text(encoding="utf-8")
+        for r in routes:
+            self.assertEqual(r["article"], f"docs/start/{r['id']}.md")
+            self.assertIn(f"[{r['question']}]({r['article']})", page)
+            self.assertIn(r["next"], keys)
+            self.assertTrue(r["answer"].strip())
+            text = (ROOT / r["article"]).read_text(encoding="utf-8")
+            self.assertIn("](../../README.md)", text)
+            self.assertIn("https://tehnozion.com/", text)
+            self.assertIn("https://tz-krd.ru/", text)
+            self.assertIn(f"]({r['next']}.md)", text)
+
+    def test_sales_links_are_distinct(self):
+        placements = {}
+        for article in (ROOT / "docs/start").glob("*.md"):
+            for url in re.findall(r'\]\((https://(?:tehnozion.com|tz-krd.ru)/[^)]+)\)', article.read_text(encoding="utf-8")):
+                marker = parse_qs(urlparse(url).query)["utm_content"][0]
+                self.assertNotIn(marker, placements, marker)
+                placements[marker] = article
+        self.assertGreaterEqual(len(placements), 18)
+
     def test_destinations(self):
         entries = dgu.read(ROOT / "data/tools.json")
         github = {row[k] for row in entries for k in ("download", "guide")}
@@ -125,10 +151,17 @@ class Guide(unittest.TestCase):
                     self.assertEqual(url.scheme, "https")
                     self.assertIn(url.netloc, ("tz-krd.ru", "tehnozion.com"))
                     if url.netloc == "tz-krd.ru":
-                        self.assertIn(url.path, ["/"] + [f"/{p['kw']}kvt" for p in check_pages.read_index()])
+                        self.assertIn(url.path, ["/", "/post/kak-rasschitat-moshchnost-dizelnogo-generatora-dlya-predpriyatiya"]
+                                      + [f"/{p['kw']}kvt" for p in check_pages.read_index()])
                     else:
-                        self.assertIn(url.path, ["/contacts", "/catalog/dizelnye-generatory/100-kvt",
-                                                 "/articles/zion-ricardo-50-kvt-cena-rama-kozhuh"])
+                        self.assertIn(url.path, [
+                            "/", "/contacts", "/company", "/documents", "/projects", "/catalog/ricardo-100",
+                            "/catalog/dizelnye-generatory/100-kvt", "/articles/zion-ricardo-50-kvt-cena-rama-kozhuh",
+                            "/articles/dgu-i-ibp", "/articles/dizelnyy-ili-benzinovyy-generator",
+                            "/articles/gazovyy-ili-dizelnyy-generator-dlya-rezerva",
+                            "/articles/pasport-dizelnogo-generatora", "/projects/novocherkassk-30-kw",
+                            "/projects/taman-100-kw", "/projects/penza-600-kw",
+                            "/projects/dizelnyj-generator-200-kvt-dlya-rybnogo-hozyajstva-v-sele-kardzhin-severnaya-osetiya"])
                     query = parse_qs(url.query)
                     self.assertEqual(query["utm_source"], ["github"])
                     self.assertEqual(query["utm_medium"], ["referral"])

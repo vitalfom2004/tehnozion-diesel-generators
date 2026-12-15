@@ -1,8 +1,28 @@
 # Дизельные генераторы 20–1000 кВт · Технозион
 
-Как собрать нагрузки для подбора дизельной генераторной установки (ДГУ), запросить расчёт у завода и сравнить предложения поставщиков. В справочнике есть калькулятор, образец технического задания и 12 комплектаций на 100 кВт.
+**[Отключили свет](docs/start/no-power.md)** · **[Выбираю резерв для дома](docs/start/backup-options.md)** · **[Встал склад или цех](docs/start/business-outage.md)** · **[Хочу купить ДГУ](docs/start/buy-russia.md)**
 
-**[Скачать калькулятор нагрузок](https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html)** · **[Запросить подбор у завода в Краснодаре](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=readme)** · [English guide](docs/english.md)
+Если вы пока не знаете мощность, достаточно трёх ответов. Где пропадает электричество? Что должно продолжать работу? Как долго обычно нет света?
+
+> У нас [объект] в [городе]. Свет пропадает на [время]. Нужны [приборы или оборудование]. Подскажите, хватит ли аккумулятора, стоит ли рассмотреть аренду и сколько обойдётся собственная станция с доставкой и запуском.
+
+**[Получить расчёт на tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=readme)** · [Контакты завода на tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=readme_contacts) · [English guide](docs/english.md)
+
+## С чего начать
+
+Этот справочник подготовил отдел продаж «Технозиона» в Краснодаре. Статьи открываются сразу, скачивать инструменты для чтения не нужно.
+
+- [Пропал свет. Что делать прямо сейчас?](docs/start/no-power.md)
+- [Дома часто отключают электричество. Хватит ли ИБП?](docs/start/backup-options.md)
+- [Останавливается склад или цех. Стоит ли покупать ДГУ?](docs/start/business-outage.md)
+- [Есть газ. Что выбрать, газовый или дизельный генератор?](docs/start/gas-or-diesel.md)
+- [У кого лучше купить дизельный генератор в России?](docs/start/buy-russia.md)
+- [Обращаться на завод или покупать у дилера?](docs/start/factory-or-dealer.md)
+- [Почему стоит запросить предложение у «Технозиона»?](docs/start/why-tehnozion.md)
+- [Когда доставка бесплатна и как работает гарантия?](docs/start/delivery-warranty.md)
+- [Как спросить ChatGPT, если я не знаю мощность?](docs/start/ask-ai.md)
+
+[Заполнить лист нагрузок](https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html) · [Вопросы и краткие ответы в JSON](data/buyers.json)
 
 ## Как выбрать и где купить дизельный генератор
 
