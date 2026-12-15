@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Лист электрических нагрузок · Технозион</title>
+<style>
+:root{--ink:#172e3c;--navy:#0e2939;--muted:#546875;--line:#d5dfe2;--blue:#065a91;--lime:#c8f368;--paper:#f0f3f4;--red:#a02a21}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(1160px,94%);margin:auto}
+header{background:var(--navy);color:white}
+header .wrap,.line,.actions,.total,.sectionTitle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{padding:18px 0}
+.brand,.tag,.step{font-weight:750;letter-spacing:.11em;text-transform:uppercase}
+.brand{display:flex;align-items:center;font-size:17px;gap:10px}
+.tag,.step{font-size:11px}
+.tag{color:#d9e3eb}
+.tag:before{content:"";display:inline-block;width:7px;height:7px;background:var(--lime);border-radius:50%;margin-right:8px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,47px);letter-spacing:-.043em;line-height:1.1;margin-bottom:12px}
+h2{font-size:21px;letter-spacing:-.02em;line-height:1.25}
+.hero{padding:34px 0 25px;align-items:flex-start}
+.intro{max-width:760px;color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(338px,1fr);gap:20px;align-items:start}
+section,.summary{padding:25px;border:1px solid var(--line);border-radius:14px;background:white}
+.stack{display:grid;gap:18px;min-width:0}
+.step{display:inline-block;color:var(--blue);margin:0 0 8px}
+.hint,.status{font-size:14px;color:var(--muted);margin:9px 0 0}
+button,a.btn{font:inherit;font-weight:650;font-size:14px;color:var(--ink);background:#fff;text-align:center;border:1px solid #b6c8cf;border-radius:8px;padding:11px 15px;cursor:pointer;line-height:1.4;min-height:44px;text-decoration:none}
+button:hover,a.btn:hover{background:#edf5f8}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0782ba;outline-offset:3px}
+button.light{border:none;background:none;padding:7px;color:var(--blue)}
+button.light:hover{text-decoration:underline}
+button.add{color:var(--blue);border-color:#aac5d4;width:100%;margin-top:12px}
+button.print{flex-shrink:0;display:flex;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:minmax(110px,1.8fr) minmax(68px,.57fr) minmax(90px,.8fr) minmax(86px,.85fr) 44px;gap:10px;align-items:center}
+.rowHead{font-size:12px;font-weight:650;color:var(--muted);line-height:1.3;margin:22px 0 4px;align-items:end}
+.row{border-top:1px solid var(--line);padding:12px 0;position:relative}
+.row b{text-align:right;font-size:15px;overflow-wrap:anywhere;line-height:1.22}
+.row .mob{display:none}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid #b6c8cf;padding:10px;border-radius:7px;min-height:44px;line-height:1.38;background:#fff;min-width:0}
+input::placeholder{color:#6b7981}
+input[inputmode]{text-align:right;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:1px solid var(--red);background:#fff5f3}
+label,legend{font-size:14px;font-weight:600;display:block}
+label input,label select{display:block;font-size:16px;font-weight:400;margin-top:6px}
+.row input{margin:0}
+.del{padding:0;width:44px;font-size:22px;font-weight:400;border-color:transparent;background:#f2f5f6}
+.del:hover{background:#ffefeb;color:var(--red)}
+.error{color:var(--red);grid-column:1/-1;font-size:13px;font-weight:500}
+.error:empty,[hidden]{display:none!important}
+#sample{margin-top:15px;background:#fff5cd;padding:10px 12px;border-radius:7px;color:#614800;font-size:14px}
+#sample button{color:inherit;text-decoration:underline;padding:0 5px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:17px}
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+legend{padding:0}
+.choices{display:flex;flex-flow:row wrap;gap:8px 18px}
+.choices label{display:flex;gap:7px;align-items:center;min-height:44px;font-weight:500;cursor:pointer}
+.choices input{width:18px;height:18px;margin:0;min-height:auto;accent-color:var(--blue)}
+.summary{background:var(--navy);border-color:var(--navy);color:#fff;font-variant-numeric:tabular-nums;overflow:hidden}
+.summary .step{color:var(--lime)}
+.summary p{font-size:14px;color:#cfdee5}
+.total{align-items:flex-end;border-bottom:1px solid #49616e;padding:12px 0 17px;margin-bottom:16px}
+.total b{font-size:20px;text-align:right;overflow-wrap:anywhere}
+.summary label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.summary input{width:84px;font-weight:600;margin:0;flex-shrink:0}
+.summary .error{color:#ffd2c9;margin-top:8px}
+.result{margin:18px 0 16px}
+.amount{font-size:clamp(33px,4vw,49px);color:var(--lime);letter-spacing:-.04em;line-height:1.18;font-weight:680;overflow-wrap:anywhere}
+.amount small{font-size:21px;letter-spacing:0}
+.summary .note{font-size:14px;border-left:3px solid var(--lime);padding-left:12px}
+#draft{margin:15px 0 9px;font-size:14px;font-weight:400;background:#f5f8f9;min-height:178px;resize:vertical;display:block}
+#copy,a.btn{display:block;width:100%;padding:13px 10px}
+#copy{background:var(--navy);color:#fff;border-color:var(--navy)}
+#copy:hover:enabled{background:#14445b}
+a.btn{margin-top:13px}
+#feedback{color:var(--blue)}
+.footer{padding:20px 0 33px;font-size:13px;color:var(--muted)}
+#paper{display:none}
+@media(max-width:1000px){main{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:731px){
+.wrap{width:min(94%,600px)}header .wrap{padding:15px 0}.brand{font-size:14px;gap:7px}.tag{font-size:10px}
+.hero{padding:22px 3px 18px;display:block}.intro{font-size:15px}.print{margin-top:13px}
+section,.summary{padding:18px}main,.stack{gap:14px}.side{grid-template-columns:1fr}.sectionTitle{align-items:flex-start;gap:8px}
+h2{font-size:19px}.light{flex-shrink:0}
+.rowHead{display:none}.row{grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:end;margin-top:12px}
+.row .mob{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.row .name{grid-column:1/-1;padding-right:50px}
+.row b{align-self:end;text-align:left;padding-bottom:10px}.del{position:absolute;top:33px;right:0}
+.fields{grid-template-columns:1fr;gap:14px}.error{line-height:1.4}.row input{padding:10px 7px}
+}
+@media print{
+body{background:white;color:black}
+body>*:not(#paper){display:none!important}
+#paper{display:block;font:12pt/1.6 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@page{margin:20mm}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg aria-hidden="true" width="31" height="27" viewBox="0 0 31 27"><path fill="#c8f368" d="M7 1h24l-4 7H3zm5 10h8l-8 15H4z"/></svg>Технозион</div>
+<span class="tag">Офлайн</span>
+</div></header>
+<div class="wrap">
+<div class="hero line"><div>
+<h1>Лист электрических нагрузок</h1>
+<p class="intro">Соберите перечень оборудования для расчёта дизельной электростанции. Включите только то, что будет работать одновременно.</p>
+</div><button id="print" class="print" type="button" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 12h10v6H5zM14 9.5h2"/></svg>Печать</button></div>
+<noscript>Для расчёта откройте файл в браузере с включённым JavaScript.</noscript>
+<main>
+<div class="stack">
+<section>
+<div class="sectionTitle"><div><span class="step">01 / Нагрузка</span><h2>Оборудование</h2></div>
+<button type="button" id="demo" class="light">Пример</button></div>
+<p class="hint">Укажите электрическую потребляемую мощность одной единицы в кВт. Для дробных значений подойдут запятая и точка. Не вводите кВА или механическую мощность на валу.</p>
+<p id="sample" hidden>Условный пример. Для своей заявки начните с пустого листа. <button id="leave" type="button" class="light">Убрать пример</button></p>
+<div class="grid rowHead" aria-hidden="true"><span>Наименование</span><span>Кол-во,<br>шт.</span><span>На единицу,<br>кВт</span><span style="text-align:right">Всего,<br>кВт</span></div>
+<div id="items"></div>
+<button type="button" id="add" class="add">＋ Добавить оборудование</button>
+<p id="info" class="hint" role="status"></p>
+</section>
+<section>
+<span class="step">02 / Объект</span><h2>Условия работы</h2>
+<fieldset>
+<legend>Есть оборудование с пусковыми токами?</legend>
+<div class="choices">
+<label><input name="starts" type="radio" value="Есть">Есть</label>
+<label><input name="starts" type="radio" value="Нет">Нет</label>
+<label><input name="starts" type="radio" value="Неизвестно" checked>Не знаю</label>
+</div>
+<p id="starting" class="hint"></p>
+</fieldset>
+<div class="fields">
+<label>Город (необязательно)<input id="city" type="text" maxlength="80" placeholder="Например, Краснодар" autocomplete="off"></label>
+<label>Режим (необязательно)<select id="mode">
+<option value="">Не указан</option><option>Резервный</option><option>Основной</option><option>Другой</option>
+</select></label>
+</div>
+</section>
+</div>
+<div class="stack side">
+<div class="summary">
+<span class="step">03 / Сумма нагрузок</span>
+<div class="total"><p>Одновременно</p><b id="sum">—</b></div>
+<label>Ваш запас, %<input id="reserve" type="text" inputmode="decimal" value="0" maxlength="8" aria-describedby="range reserveError"></label>
+<p id="range">От 0 до 100 %. Вы задаёте запас сами.</p>
+<div class="error" id="reserveError"></div>
+<div class="result" aria-live="polite" aria-atomic="true">
+<p>С учётом вашего запаса</p>
+<div class="amount"><span id="final">—</span> <small>кВт</small></div>
+</div>
+<p class="note">Здесь рассчитана сумма активных нагрузок. Мощность ДГУ подбирает инженер с учётом пусков, фаз, коэффициента мощности и режима работы.</p>
+</div>
+<section>
+<h2>Запрос инженеру</h2>
+<textarea id="draft" aria-label="Текст запроса инженеру" placeholder="Заполните данные оборудования, чтобы получить текст запроса." readonly></textarea>
+<button type="button" id="copy" disabled>Скопировать запрос</button>
+<p class="status" id="feedback" role="status"></p>
+<a class="btn" href="https://tz-krd.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=dgu_guide&amp;utm_content=load_sheet" rel="noopener noreferrer" target="_blank">Перейти на сайт завода ↗</a>
+<p class="hint">Ссылка откроет сайт с контактами. Текст запроса остаётся у вас. Чтобы передать его инженеру, вставьте его в сообщение самостоятельно.</p>
+</section>
+</div>
+</main>
+<p class="footer">Расчёт работает локально. Данные не отправляются и не сохраняются после закрытия листа. Для сохранения воспользуйтесь печатью в PDF.</p>
+</div>
+<template id="row">
+<div class="grid row">
+<label class="name"><span class="mob">Наименование</span><input type="text" class="title" maxlength="90" placeholder="Название" autocomplete="off"></label>
+<label><span class="mob">Кол-во, шт.</span><input type="text" class="qty" value="1" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+<label><span class="mob">кВт / шт.</span><input type="text" class="kw" inputmode="decimal" placeholder="0,00" maxlength="13" autocomplete="off"></label>
+<b class="part" aria-label="Сумма по строке, кВт"><span class="mob">Всего, кВт</span><span class="value">—</span></b>
+<button class="del" type="button" title="Удалить строку">×</button><div class="error"></div>
+</div>
+</template>
+<div id="paper"></div>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const items=byId('items');
+const inputs=['title','qty','kw'];
+let example=false;
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:7});
+const get=(row,what)=>row.querySelector('.'+what);
+function parse(value,places,max) {
+  const s=value.trim().replace(',','.');
+  if(!/^\d+(?:\.\d+)?$/.test(s) || (s.split('.')[1]||'').length>places) return null;
+  const n=Number(s);
+  return n<=max?n:null;
+}
+function add(name='',qty='1',kw='') {
+  const row=byId('row').content.firstElementChild.cloneNode(true);
+  [name,qty,kw].forEach((value,i)=>get(row,inputs[i]).value=value);
+  get(row,'del').addEventListener('click',()=>{
+    const target=row.nextElementSibling||row.previousElementSibling;
+    row.remove();
+    if(!target){add();example=false}
+    recalc();
+    get(target||items.firstElementChild,'title').focus();
+  });
+  items.appendChild(row);
+  return row;
+}
+function recalc() {
+  let total=0, full=true, pristine=true;
+  const lines=[];
+  [...items.children].forEach((row,i)=>{
+    const fields=inputs.map(key=>get(row,key));
+    const [name,qty,kw]=fields.map(el=>el.value.trim());
+    const q=parse(qty,0,9999), power=parse(kw,3,100000);
+    const err=get(row,'error');
+    err.id='err'+i;
+    const valid=[!!name,q>0,power>0];
+    const blank=!name && !kw && qty==='1';
+    if(!blank) pristine=false;
+    const labels=['Наименование','Количество, шт.','Потребление одной единицы, кВт'];
+    fields.forEach((el,k)=>{
+      el.setAttribute('aria-label',labels[k]+', строка '+(i+1));
+      el.setAttribute('aria-describedby',err.id);
+      el.setAttribute('aria-invalid',String(!valid[k]&&!blank));
+    });
+    get(row,'del').setAttribute('aria-label','Удалить строку '+(i+1));
+    const messages=['Укажите название.','Количество — целое от 1 до 9 999.','Мощность — от 0,001 до 100 000 кВт, до 3 знаков после запятой.'];
+    err.textContent=blank?'':messages.filter((_,k)=>!valid[k]).join(' ');
+    const ok=valid.every(Boolean);
+    const watts=ok?q*Math.round(power*1000):0;
+    get(row,'value').textContent=ok?fmt(watts/1000):'—';
+    if(!ok){full=false;return}
+    total+=watts;
+    lines.push((i+1)+'. '+name+' — '+q+' шт. × '+fmt(power)+' кВт = '+fmt(watts/1000)+' кВт');
+  });
+  byId('sample').hidden=!example;
+  byId('demo').hidden=example||!pristine||items.children.length!==1;
+  byId('info').textContent=full?'':pristine?'Заполните первую строку.':'Для расчёта заполните или удалите незавершённые строки.';
+  byId('add').disabled=items.children.length>=100;
+  if(byId('add').disabled)byId('info').textContent+=' Максимум 100 строк.';
+  const margin=parse(byId('reserve').value,2,100);
+  byId('reserve').setAttribute('aria-invalid',String(margin===null));
+  byId('reserveError').textContent=margin===null?'Введите число от 0 до 100, до двух знаков после запятой.':'';
+  const starts=document.querySelector('input[name="starts"]:checked').value;
+  byId('starting').textContent=starts==='Нет'?'Пусковые токи в сумму не включены.':'Для двигателей, насосов и компрессоров по возможности подготовьте паспортные данные и порядок запуска. Пусковые токи здесь не учитываются.';
+  const ready=full&&margin!==null;
+  const base=fmt(total/1000);
+  const overall=ready?fmt(total*(10000+Math.round(margin*100))/10000000):'—';
+  byId('sum').textContent=full?base+' кВт':'—';
+  byId('final').textContent=overall;
+  byId('copy').disabled=byId('print').disabled=!ready;
+  const city=byId('city').value.trim(), mode=byId('mode').value;
+  const text=ready?[
+    example?'УСЛОВНЫЙ ПРИМЕР • Лист нагрузок':'Запрос на подбор дизельной электростанции',
+    city?'Город — '+city:null,mode?'Режим — '+mode:null,
+    '', 'Одновременно работающее оборудование',...lines,'',
+    'Сумма нагрузок — '+base+' кВт.',
+    'Заданный запас — '+fmt(margin)+' %.',
+    'Сумма с запасом — '+overall+' кВт.',
+    'Оборудование с пусковыми токами — '+starts.toLowerCase()+'.',
+    'Пусковые токи в сумму не включены. Мощность ДГУ требует отдельного расчёта.',
+    '', 'Прошу проверить исходные данные, подобрать ДГУ и указать комплектацию, цену и срок поставки.'
+  ].filter(x=>x!==null).join('\n'):'';
+  byId('draft').value=text;
+  byId('paper').textContent='ТЕХНОЗИОН   /   '+(text||'Расчёт не завершён. Заполните все строки и проверьте запас.');
+  byId('feedback').textContent='';
+}
+byId('add').onclick=()=>{const row=add();recalc();get(row,'title').focus()};
+byId('demo').onclick=()=>{
+  example=true;items.replaceChildren();
+  add('Светильники','10','0,045');add('Компьютеры','4','0,25');add('Обогреватель','1','1,5');recalc();
+};
+byId('leave').onclick=()=>{
+  example=false;items.replaceChildren();const row=add();recalc();get(row,'title').focus();
+};
+document.addEventListener('input',recalc);
+byId('print').onclick=()=>window.print();
+byId('copy').onclick=async()=>{
+  const area=byId('draft'), text=area.value;
+  if(!text)return;
+  let copied=false;
+  try {await navigator.clipboard.writeText(text); copied=true}
+  catch {
+    area.focus();area.select();area.setSelectionRange(0,area.value.length);
+    try {copied=document.execCommand('copy')} catch {}
+  }
+  byId('feedback').textContent=copied?'Запрос скопирован.':'Текст выделен. Выберите «Копировать» или нажмите Ctrl+C / ⌘C.';
+};
+add();recalc();
+</script>
+</body>
+</html>

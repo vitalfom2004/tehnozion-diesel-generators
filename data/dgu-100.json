@@ -1,0 +1,116 @@
+{
+  "supplier": "ООО «Технозион»",
+  "checked_on": "2026-12-16",
+  "catalog_date": "2026-09-16",
+  "scope": "Паспортные данные конкретной поставки уточняются по артикулу. Ссылка ведёт на общую страницу мощности. Цены и наличие не включены.",
+  "items": [
+    {
+      "sku": "ZION-100-OPEN",
+      "primary_kw": 100,
+      "engine_brand": "Zion",
+      "engine": "6105AZLD",
+      "alternator": "UC274ES",
+      "configuration": "Открытая",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "ZION-100-CANOPY",
+      "primary_kw": 100,
+      "engine_brand": "Zion",
+      "engine": "6105AZLD",
+      "alternator": "UC274ES",
+      "configuration": "В кожухе",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "ZION-100-CHASSIS",
+      "primary_kw": 100,
+      "engine_brand": "Zion",
+      "engine": "6105AZLD",
+      "alternator": "UC274ES",
+      "configuration": "На шасси",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "RICARDO-100-OPEN",
+      "primary_kw": 100,
+      "engine_brand": "Ricardo",
+      "engine": "6105AZLDS",
+      "alternator": "LMI-100",
+      "configuration": "Открытая",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "RICARDO-100-CANOPY",
+      "primary_kw": 100,
+      "engine_brand": "Ricardo",
+      "engine": "6105AZLDS",
+      "alternator": "LMI-100",
+      "configuration": "В кожухе",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "RICARDO-100-CHASSIS",
+      "primary_kw": 100,
+      "engine_brand": "Ricardo",
+      "engine": "6105AZLDS",
+      "alternator": "LMI-100",
+      "configuration": "На шасси",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "YUCHAI-100-OPEN",
+      "primary_kw": 100,
+      "engine_brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-100",
+      "configuration": "Открытая",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "YUCHAI-100-CANOPY",
+      "primary_kw": 100,
+      "engine_brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-100",
+      "configuration": "В кожухе",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "YUCHAI-100-CHASSIS",
+      "primary_kw": 100,
+      "engine_brand": "Yuchai",
+      "engine": "YC4A140L-D25",
+      "alternator": "WHB-100",
+      "configuration": "На шасси",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "CUMMINS-100-OPEN",
+      "primary_kw": 100,
+      "engine_brand": "Cummins",
+      "engine": "6BTAA5.9-G2",
+      "alternator": "LMI-100",
+      "configuration": "Открытая",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "CUMMINS-100-CANOPY",
+      "primary_kw": 100,
+      "engine_brand": "Cummins",
+      "engine": "6BTAA5.9-G2",
+      "alternator": "LMI-100",
+      "configuration": "В кожухе",
+      "series_url": "https://tz-krd.ru/100kvt"
+    },
+    {
+      "sku": "CUMMINS-100-CHASSIS",
+      "primary_kw": 100,
+      "engine_brand": "Cummins",
+      "engine": "6BTAA5.9-G2",
+      "alternator": "LMI-100",
+      "configuration": "На шасси",
+      "series_url": "https://tz-krd.ru/100kvt"
+    }
+  ]
+}

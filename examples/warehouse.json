@@ -1,0 +1,8 @@
+{
+  "reserve_percent": 20,
+  "loads": [
+    {"name": "Освещение", "quantity": 8, "input_kw": 0.25},
+    {"name": "Рабочие места", "quantity": 4, "input_kw": 0.5},
+    {"name": "Вентиляция", "quantity": 2, "input_kw": 3.5}
+  ]
+}

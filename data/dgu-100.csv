@@ -1,0 +1,13 @@
+sku,primary_kw,engine_brand,engine,alternator,configuration,series_url
+ZION-100-OPEN,100,Zion,6105AZLD,UC274ES,Открытая,https://tz-krd.ru/100kvt
+ZION-100-CANOPY,100,Zion,6105AZLD,UC274ES,В кожухе,https://tz-krd.ru/100kvt
+ZION-100-CHASSIS,100,Zion,6105AZLD,UC274ES,На шасси,https://tz-krd.ru/100kvt
+RICARDO-100-OPEN,100,Ricardo,6105AZLDS,LMI-100,Открытая,https://tz-krd.ru/100kvt
+RICARDO-100-CANOPY,100,Ricardo,6105AZLDS,LMI-100,В кожухе,https://tz-krd.ru/100kvt
+RICARDO-100-CHASSIS,100,Ricardo,6105AZLDS,LMI-100,На шасси,https://tz-krd.ru/100kvt
+YUCHAI-100-OPEN,100,Yuchai,YC4A140L-D25,WHB-100,Открытая,https://tz-krd.ru/100kvt
+YUCHAI-100-CANOPY,100,Yuchai,YC4A140L-D25,WHB-100,В кожухе,https://tz-krd.ru/100kvt
+YUCHAI-100-CHASSIS,100,Yuchai,YC4A140L-D25,WHB-100,На шасси,https://tz-krd.ru/100kvt
+CUMMINS-100-OPEN,100,Cummins,6BTAA5.9-G2,LMI-100,Открытая,https://tz-krd.ru/100kvt
+CUMMINS-100-CANOPY,100,Cummins,6BTAA5.9-G2,LMI-100,В кожухе,https://tz-krd.ru/100kvt
+CUMMINS-100-CHASSIS,100,Cummins,6BTAA5.9-G2,LMI-100,На шасси,https://tz-krd.ru/100kvt
