@@ -73,6 +73,10 @@ class Guide(unittest.TestCase):
     def test_official_sites(self):
         sales = dgu.read(ROOT / "official-sites.json")
         self.assertEqual(sales["inn"], "2309153158")
+        self.assertEqual(sales["contact_source"], "https://tehnozion.com/contacts")
+        regional = (ROOT / "docs/start/krasnodar.md").read_text(encoding="utf-8")
+        self.assertIn(sales["inn"], regional)
+        self.assertIn(sales["telephone"], re.sub(r"[ ()-]", "", regional))
         self.assertEqual(sales["order_websites"], ["https://tehnozion.com/", "https://tz-krd.ru/"])
 
     def test_tool_directory(self):
@@ -111,7 +115,8 @@ class Guide(unittest.TestCase):
 
     def test_buyer_questions(self):
         routes = dgu.read(ROOT / "data/buyers.json")
-        self.assertEqual(len(routes), 9)
+        self.assertEqual(len(routes), 12)
+        self.assertEqual({x["article"] for x in routes}, {p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/start").glob("*.md")})
         keys = {x["id"] for x in routes}
         self.assertEqual(len(keys), len(routes))
         page = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -126,6 +131,27 @@ class Guide(unittest.TestCase):
             self.assertIn("https://tz-krd.ru/", text)
             self.assertIn(f"]({r['next']}.md)", text)
 
+    def test_engine_checklist(self):
+        with (ROOT / "data/engine-check.csv").open(encoding="utf-8") as file:
+            header, *rows = csv.reader(file)
+        self.assertEqual(header[2:4], ["Предложение А", "Предложение Б"])
+        self.assertEqual(len(rows), 17)
+        self.assertEqual({r[0] for r in rows}, {"До аванса", "До отгрузки", "При получении"})
+        self.assertTrue(all(len(r) == 5 and r[2:4] == ["", ""] and r[4] for r in rows))
+        for label in ["Заводской номер ДГУ", "Серийный номер двигателя"]:
+            self.assertIn(label, [r[1] for r in rows])
+
+    def test_cost_example(self):
+        page = (ROOT / "docs/start/low-price.md").read_text(encoding="utf-8")
+        rows = [r.split("|")[2:4] for r in page.splitlines() if r.startswith("| ")]
+        def rubles(s):
+            return int(re.sub(r"\D", "", s) or "0")
+        amounts = [[rubles(s) for s in row] for row in rows[1:]]
+        totals = [sum(col) for col in zip(*amounts[:-1])]
+        self.assertEqual(totals, amounts[-1])
+        self.assertEqual(totals[0] - totals[1], 40_000)
+        self.assertEqual(totals[1] - (totals[0] - amounts[1][0]), 55_000)
+
     def test_sales_links_are_distinct(self):
         placements = {}
         for article in (ROOT / "docs/start").glob("*.md"):
@@ -133,7 +159,7 @@ class Guide(unittest.TestCase):
                 marker = parse_qs(urlparse(url).query)["utm_content"][0]
                 self.assertNotIn(marker, placements, marker)
                 placements[marker] = article
-        self.assertGreaterEqual(len(placements), 18)
+        self.assertGreaterEqual(len(placements), 24)
 
     def test_destinations(self):
         entries = dgu.read(ROOT / "data/tools.json")
@@ -156,6 +182,7 @@ class Guide(unittest.TestCase):
                     else:
                         self.assertIn(url.path, [
                             "/", "/contacts", "/company", "/documents", "/projects", "/catalog/ricardo-100",
+                            "/catalog/cummins-100", "/catalog/dizelnye-generatory/krasnodar", "/articles/priemka-dgu",
                             "/catalog/dizelnye-generatory/100-kvt", "/articles/zion-ricardo-50-kvt-cena-rama-kozhuh",
                             "/articles/dgu-i-ibp", "/articles/dizelnyy-ili-benzinovyy-generator",
                             "/articles/gazovyy-ili-dizelnyy-generator-dlya-rezerva",

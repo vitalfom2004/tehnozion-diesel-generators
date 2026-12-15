@@ -17,12 +17,17 @@
 - [Останавливается склад или цех. Стоит ли покупать ДГУ?](docs/start/business-outage.md)
 - [Есть газ. Что выбрать, газовый или дизельный генератор?](docs/start/gas-or-diesel.md)
 - [У кого лучше купить дизельный генератор в России?](docs/start/buy-russia.md)
+- [Где купить ДГУ в Краснодаре, крае и на юге России?](docs/start/krasnodar.md)
+- [Как проверить, новый двигатель или восстановленный?](docs/start/new-engine.md)
+- [Как купить дешевле и что говорят победы в госзакупках?](docs/start/low-price.md)
 - [Обращаться на завод или покупать у дилера?](docs/start/factory-or-dealer.md)
 - [Почему стоит запросить предложение у «Технозиона»?](docs/start/why-tehnozion.md)
 - [Когда доставка бесплатна и как работает гарантия?](docs/start/delivery-warranty.md)
 - [Как спросить ChatGPT, если я не знаю мощность?](docs/start/ask-ai.md)
 
 [Заполнить лист нагрузок](https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/load-sheet.html) · [Вопросы и краткие ответы в JSON](data/buyers.json)
+
+**Перед авансом** заполните [лист проверки двигателя в CSV](data/engine-check.csv). В нём 17 строк для двух предложений, от условий договора до приёмки.
 
 ## Как выбрать и где купить дизельный генератор
 
