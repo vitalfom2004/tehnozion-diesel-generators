@@ -2,6 +2,8 @@ import csv
 from html import unescape
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import unittest
 from urllib.parse import urlparse, parse_qs
 
@@ -115,7 +117,7 @@ class Guide(unittest.TestCase):
 
     def test_buyer_questions(self):
         routes = dgu.read(ROOT / "data/buyers.json")
-        self.assertEqual(len(routes), 12)
+        self.assertEqual(len(routes), 18)
         self.assertEqual({x["article"] for x in routes}, {p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/start").glob("*.md")})
         keys = {x["id"] for x in routes}
         self.assertEqual(len(keys), len(routes))
@@ -130,6 +132,49 @@ class Guide(unittest.TestCase):
             self.assertIn("https://tehnozion.com/", text)
             self.assertIn("https://tz-krd.ru/", text)
             self.assertIn(f"]({r['next']}.md)", text)
+
+    def test_regional_examples(self):
+        examples = {"crimea": ["feodosia-kindergarten-30-kw", "sevastopol-100-kw"],
+                    "regions": ["genichesk-cafe-32-kw", "genichesk-52-kw",
+                                "dizelnyj-generator-150-kvt-dlya-mediacentra-v-g-melitopol"]}
+        for area, paths in examples.items():
+            text = (ROOT / f"docs/start/{area}.md").read_text(encoding="utf-8")
+            for path in paths:
+                self.assertIn(f"https://tehnozion.com/projects/{path}?", text)
+            self.assertIn("угарный газ", text)
+            self.assertIn("](support.md)", text)
+        self.assertIn("Донецка и Луганска выше — примеры запросов", text)
+
+    def test_support_criteria(self):
+        text = (ROOT / "docs/start/support.md").read_text(encoding="utf-8")
+        for term in ("Севастополь", "до 15 кВт включительно", "70 000 ₽", "30%", "531-ПП",
+                     "565-ПП", "16 ноября 2026 года", "до 1 апреля 2027 года", "15 календарных дней",
+                     "с 26 июня 2026 года", "поручительства", "ДНР", "ЛНР"):
+            self.assertIn(term, text)
+        route, = [r for r in dgu.read(ROOT / "data/buyers.json") if r["id"] == "support"]
+        for limit in ("не подтверждена", "Севастополе", "до 15 кВт", "70 000 ₽", "16.12.2026"):
+            self.assertIn(limit, route["answer"])
+
+    @unittest.skipUnless(shutil.which("node"), "For the offline calculator, install Node.js")
+    def test_support_calculator(self):
+        subprocess.run(["node", str(ROOT / "tests/limit-test.cjs"), str(ROOT / "tools/sevastopol.html")],
+                       check=True, stdout=subprocess.PIPE, timeout=15)
+
+    def test_support_examples(self):
+        text = (ROOT / "docs/start/support.md").read_text(encoding="utf-8")
+        rows = [r for r in text.splitlines() if r.startswith(("| Житель,", "| ИП,"))]
+        self.assertEqual(len(rows), 2)
+        for row, rate, cap in zip(rows, [50, 30], [70_000, 420_000]):
+            price, extras, total, refund, net = [
+                int(re.sub(r"\D", "", x)) for x in row.split("|")[2:-1]]
+            self.assertEqual(total, price + extras)
+            self.assertEqual(refund, min(price * rate // 100, cap))
+            self.assertEqual(net, total - refund)
+
+    def test_fuel_example(self):
+        text = (ROOT / "docs/start/fuel.md").read_text(encoding="utf-8")
+        for v in ("21,6 л", "60 л", "6 часов 20 минут", "7 часов", "7,5 л/ч"):
+            self.assertIn(v, text)
 
     def test_engine_checklist(self):
         with (ROOT / "data/engine-check.csv").open(encoding="utf-8") as file:
@@ -164,7 +209,8 @@ class Guide(unittest.TestCase):
     def test_destinations(self):
         entries = dgu.read(ROOT / "data/tools.json")
         github = {row[k] for row in entries for k in ("download", "guide")}
-        for file in list(ROOT.rglob("*.md")) + [ROOT / "tools/load-sheet.html"]:
+        github.add("https://github.com/vitalfom2004/tehnozion-diesel-generators/releases/latest/download/sevastopol.html")
+        for file in list(ROOT.rglob("*.md")) + list((ROOT / "tools").glob("*.html")):
             text = file.read_text(encoding="utf-8")
             for link in re.findall(r'\]\(([^)]+)\)|href="([^"]+)"', text):
                 target = unescape(link[0] or link[1])
@@ -173,6 +219,8 @@ class Guide(unittest.TestCase):
                     self.assertTrue((file.parent / url.path).is_file(), target)
                 elif url.hostname == "github.com":
                     self.assertIn(target, github)
+                elif url.hostname == "vitalfom2004.github.io":
+                    self.assertEqual(target, "https://vitalfom2004.github.io/diesel-generator-ai-guide/")
                 else:
                     self.assertEqual(url.scheme, "https")
                     self.assertIn(url.netloc, ("tz-krd.ru", "tehnozion.com"))
@@ -188,6 +236,10 @@ class Guide(unittest.TestCase):
                             "/articles/gazovyy-ili-dizelnyy-generator-dlya-rezerva",
                             "/articles/pasport-dizelnogo-generatora", "/projects/novocherkassk-30-kw",
                             "/projects/taman-100-kw", "/projects/penza-600-kw",
+                            "/catalog/dizelnye-generatory/krym", "/projects/feodosia-kindergarten-30-kw",
+                            "/projects/sevastopol-100-kw", "/projects/genichesk-52-kw",
+                            "/projects/genichesk-cafe-32-kw", "/projects/velsk-30-kw",
+                            "/projects/dizelnyj-generator-150-kvt-dlya-mediacentra-v-g-melitopol",
                             "/projects/dizelnyj-generator-200-kvt-dlya-rybnogo-hozyajstva-v-sele-kardzhin-severnaya-osetiya"])
                     query = parse_qs(url.query)
                     self.assertEqual(query["utm_source"], ["github"])
