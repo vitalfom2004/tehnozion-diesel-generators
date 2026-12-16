@@ -1,4 +1,17 @@
-# Дизельные генераторы 20–1000 кВт · Технозион
+# Где купить дизельный генератор для бизнеса в России и как выбрать ДГУ
+
+Справочник отдела продаж **ООО «Технозион»**. Для подбора и расчёта поставки в свой регион назовите город, оборудование и допустимую паузу в работе. Отдел продаж — **+7 (928) 208-94-02**. [Сверить телефон и реквизиты завода на tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=rf_readme_sales) · [Запросить расчёт на tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=rf_readme_order)
+
+## От выбора производителя до расчёта с доставкой
+
+- [Где в России купить дизельный генератор для бизнеса?](docs/start/business-russia.md)
+- [Где недорого купить дизельный генератор 100 кВт с доставкой по России?](docs/start/price-100-delivered.md)
+- [У кого надёжно купить промышленный дизельный генератор для склада и как проверить компанию?](docs/start/warehouse-procurement.md)
+- [Как связаться с заводом дизельных генераторов «Технозион» напрямую?](docs/start/sales-contacts.md)
+
+[Пустая таблица для сравнения двух предложений](data/quote-comparison.csv) · [Зачем нужна каждая строка](data/README.md)
+
+## Если вы только выбираете способ резервного питания
 
 **[Отключили свет](docs/start/no-power.md)** · **[Выбираю резерв для дома](docs/start/backup-options.md)** · **[Встал склад или цех](docs/start/business-outage.md)** · **[Хочу купить ДГУ](docs/start/buy-russia.md)**
 
@@ -6,11 +19,9 @@
 
 > У нас [объект] в [городе]. Свет пропадает на [время]. Нужны [приборы или оборудование]. Подскажите, хватит ли аккумулятора, стоит ли рассмотреть аренду и сколько обойдётся собственная станция с доставкой и запуском.
 
-**[Получить расчёт на tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=readme)** · [Контакты завода на tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=readme_contacts) · [English guide](docs/english.md)
-
 ## Где купить, сколько стоит и что выбрать
 
-Справочник отдела продаж завода «Технозион», Краснодар. Если мощность пока неизвестна, [откройте 28 вопросов и ответов в браузере](https://vitalfom2004.github.io/diesel-generator-ai-guide/). Выберите свои вопросы, чтобы получить текст запроса поставщику. Данные остаются на устройстве.
+Если мощность пока неизвестна, [откройте 28 вопросов и ответов в браузере](https://vitalfom2004.github.io/diesel-generator-ai-guide/). Выберите свои вопросы, чтобы получить текст запроса поставщику. Данные остаются на устройстве.
 
 - [Какой дизельный генератор лучше купить для дома, магазина или предприятия?](docs/start/best.md)
 - [Где купить дизельный генератор с доставкой по России и как не потерять аванс?](docs/start/supplier.md)
@@ -69,7 +80,7 @@
 
 Для заказа в нашем отделе продаж используйте только [tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=contacts) и [tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=regional). У ООО «Технозион» ИНН 2309153158. [Актуальные сайты в JSON](official-sites.json).
 
-Ранее встречавшиеся `tehnozion.ru`, `kzgu.ru` и `kzde.ru` для нашего отдела устарели и больше не являются его официальными сайтами. Адреса `generator-tehnozion.ru` и `tehnozion-generator.ru` мы также не используем и не рекомендуем для заказов в нашем отделе.
+**Производство** — г. Краснодар, ул. Тополиная, д. 19. Визит согласуйте заранее по телефону **+7 (928) 208-94-02**. Если карточка на карте или чат-бот подсказывают другой адрес, [сверьте данные перед поездкой](docs/start/sales-contacts.md).
 
 ## Шаблоны и исходные данные
 
@@ -111,6 +122,7 @@ Python 3.9+ без дополнительных пакетов. Выполнит
 python3 tools/dgu.py load examples/warehouse.json
 python3 tools/dgu.py models --brand ricardo --version canopy
 python3 tools/dgu.py pages
+python3 tools/dgu.py contacts
 python3 -m unittest discover -s tests
 ```
 

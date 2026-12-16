@@ -26,6 +26,8 @@
 
 ## Как запросить два варианта и не переплатить?
 
+[Пример для двух режимов склада и программа приёмки](warehouse-procurement.md).
+
 > Склад в [городе]. Перерывы до [время] случаются [частота]. В приложении три группы оборудования. Нужны два расчёта — только обязательные потребители и обычная смена. Для каждого укажите, какие операции станут недоступны, стоимость поставки до запуска и расходы за год. Срок готовности нужен к [дата].
 
 Заполните [пример ведомости нагрузок](../load-calculation.md), посмотрите [что учитывают при расчёте для предприятия](https://tz-krd.ru/post/kak-rasschitat-moshchnost-dizelnogo-generatora-dlya-predpriyatiya?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=business_load) или [передайте описание объекта заводу](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=business_quote).

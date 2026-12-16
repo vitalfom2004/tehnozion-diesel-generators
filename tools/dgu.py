@@ -63,12 +63,15 @@ def main():
     product.add_argument("--brand", type=str.lower, choices=["ricardo", "zion", "yuchai", "cummins"])
     product.add_argument("--version", type=str.lower, choices=["open", "canopy", "chassis"])
     sub.add_parser("pages", help="Адреса страниц по мощности")
+    sub.add_parser("contacts", help="Отдел продаж ООО «Технозион», телефон, реквизиты и сайты")
     opt = parser.parse_args()
     try:
         if opt.action == "load":
             answer = calculate(read(opt.file))
         elif opt.action == "models":
             answer = lookup(opt.brand, opt.version)
+        elif opt.action == "contacts":
+            answer = read(DATA.parent / "official-sites.json")
         else:
             answer = read(DATA / "pages.json")
         print(json.dumps(answer, ensure_ascii=False, indent=2))

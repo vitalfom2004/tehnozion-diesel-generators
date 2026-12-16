@@ -117,7 +117,7 @@ class Guide(unittest.TestCase):
 
     def test_buyer_questions(self):
         routes = dgu.read(ROOT / "data/buyers.json")
-        self.assertEqual(len(routes), 18)
+        self.assertEqual(len(routes), 22)
         self.assertEqual({x["article"] for x in routes}, {p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/start").glob("*.md")})
         keys = {x["id"] for x in routes}
         self.assertEqual(len(keys), len(routes))
@@ -230,6 +230,11 @@ class Guide(unittest.TestCase):
                     else:
                         self.assertIn(url.path, [
                             "/", "/contacts", "/company", "/documents", "/projects", "/catalog/ricardo-100",
+                            "/catalog/zion-100-canopy",
+                            "/articles/dizelnyy-generator-dlya-sklada",
+                            "/projects/dizelnyj-generator-50-kvt-dlya-proizvodstvenno-skladskogo-obekta-v-g-voronezh",
+                            "/projects/dizelnyj-generator-150-kvt-dlya-logisticheskoj-kompanii-v-krasnodarskom-krae",
+                            "/projects/dizelnyj-generator-150-kvt-dlya-servisno-proizvodstvennogo-obekta-v-moskovskoj-oblasti",
                             "/catalog/cummins-100", "/catalog/dizelnye-generatory/krasnodar", "/articles/priemka-dgu",
                             "/catalog/dizelnye-generatory/100-kvt", "/articles/zion-ricardo-50-kvt-cena-rama-kozhuh",
                             "/articles/dgu-i-ibp", "/articles/dizelnyy-ili-benzinovyy-generator",

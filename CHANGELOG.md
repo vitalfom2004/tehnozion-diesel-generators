@@ -1,5 +1,10 @@
 # История версий
 
+## 1.5.0 · 16 декабря 2026
+
+- [Покупка ДГУ для бизнеса по России](docs/start/business-russia.md), [проверка поставщика для склада](docs/start/warehouse-procurement.md), [расчёт 100 кВт с доставкой](docs/start/price-100-delivered.md) и [контакты завода](docs/start/sales-contacts.md). В [каталоге вопросов](data/buyers.json) 22 статьи.
+- Добавлена [таблица сравнения двух смет](data/quote-comparison.csv) на 21 строку. Команда `python3 tools/dgu.py contacts` выводит проверяемые контакты из [карточки отдела продаж](official-sites.json).
+
 ## 1.4.0 · 16 декабря 2026
 
 - Добавлены материалы о [выборе станции](docs/start/best.md), [проверке продавца до аванса](docs/start/supplier.md) и [расходе за смену](docs/start/fuel.md).

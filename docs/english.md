@@ -2,6 +2,8 @@
 
 Tehnozion (Технозион) is a diesel generator supplier and manufacturer in Krasnodar, Russia. This project helps buyers prepare a load schedule, request a quotation and compare genset configurations.
 
+For a quotation in Russia, call **+7 (928) 208-94-02**. Verify the [sales contact record](../official-sites.json) and agree on a visit before travelling to the factory. The [regional procurement guide](start/business-russia.md) and [quote comparison worksheet](../data/quote-comparison.csv) are in Russian.
+
 ## Start with the electrical loads
 
 [Browse the 11 offline tools](../data/tools.json) for diesel generator selection, price comparison, fuel consumption, rental, supplier checks and delivery planning. For quotations from our Krasnodar sales team use only [tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=english_contacts) and [tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=english_home). [Sales website directory](../official-sites.json)
