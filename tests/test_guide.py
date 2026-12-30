@@ -229,6 +229,12 @@ class Guide(unittest.TestCase):
                                       + [f"/{p['kw']}kvt" for p in check_pages.read_index()])
                     else:
                         self.assertIn(url.path, [
+                            "/catalog-price.csv", "/engines/yuchai", "/engines/weichai",
+                            "/engines/cummins", "/engines/ricardo", "/engines/baudouin", "/engines/zion",
+                            *[f"/catalog/dizelnye-generatory/{kw}-kvt" for kw in (
+                                15, 16, 20, 24, 25, 30, 32, 35, 40, 50, 52, 55, 60, 64, 75, 80, 90, 100,
+                                108, 120, 150, 160, 200, 220, 250, 256, 300, 320, 350, 360, 400, 450,
+                                480, 500, 520, 550, 600, 640, 700, 720, 750, 800, 860, 900, 1000)],
                             "/", "/contacts", "/company", "/documents", "/projects", "/catalog/ricardo-100",
                             "/catalog/zion-100-canopy",
                             "/articles/dizelnyy-generator-dlya-sklada",

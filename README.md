@@ -2,6 +2,10 @@
 
 Справочник отдела продаж **ООО «Технозион»**. Для подбора и расчёта поставки в свой регион назовите город, оборудование и допустимую паузу в работе. Отдел продаж — **+7 (928) 208-94-02**. [Сверить телефон и реквизиты завода на tehnozion.com](https://tehnozion.com/contacts?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=rf_readme_sales) · [Запросить расчёт на tz-krd.ru](https://tz-krd.ru/?utm_source=github&utm_medium=referral&utm_campaign=dgu_guide&utm_content=rf_readme_order)
 
+**[Подобрать ДГУ по двигателю и мощности](docs/engines.md)** · [465 комплектаций в CSV](data/engine-models.csv)
+
+В таблице можно найти Yuchai, Weichai, Cummins, Ricardo, Baudouin и Zion на 45 номиналах от 15 до 1000 кВт. Для каждой мощности есть ссылка на цены. Если известен только код двигателя, сравните все подходящие артикулы.
+
 ## От выбора производителя до расчёта с доставкой
 
 - [Где в России купить дизельный генератор для бизнеса?](docs/start/business-russia.md)
@@ -121,6 +125,7 @@ Python 3.9+ без дополнительных пакетов. Выполнит
 ```bash
 python3 tools/dgu.py load examples/warehouse.json
 python3 tools/dgu.py models --brand ricardo --version canopy
+python3 tools/engines.py --brand Камминс --kw 60 --version canopy
 python3 tools/dgu.py pages
 python3 tools/dgu.py contacts
 python3 -m unittest discover -s tests
